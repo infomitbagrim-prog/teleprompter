@@ -15,71 +15,91 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
 button,input,textarea{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button:disabled{opacity:.4}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .pri{background:var(--acc);border-color:var(--acc);color:#16120a;font-weight:700}
+.ghost{background:transparent;border-color:transparent;color:var(--dim)}
 .hide{display:none!important}
-
-/* edit */
-#edit{height:100%;display:flex;flex-direction:column;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
-h1{margin:0;font-size:32px;line-height:1.05;font-weight:700}
-#script{flex:1;width:100%;resize:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:17px;line-height:1.6}
-.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.page{position:fixed;inset:0;display:flex;flex-direction:column;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+h1,h2{margin:0;line-height:1.05;font-weight:700}
+h1{font-size:32px}h2{font-size:26px}
 .row{display:flex;gap:10px;align-items:center}
 .row>*{flex:1}
+.note{margin:0;font-size:13px;color:var(--dim)}
+
+/* edit */
+#script{flex:1;width:100%;resize:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:17px;line-height:1.6}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--dim)}
 label b{color:var(--ink);font-weight:500}
 input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .chk{flex-direction:row;align-items:center;gap:8px;min-height:44px}
 .chk input{width:22px;height:22px;accent-color:var(--acc)}
-.note{margin:0;font-size:13px;color:var(--dim)}
 
 /* studio */
 #studio{position:fixed;inset:0;background:#000}
 #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 #shade{position:absolute;inset-inline:0;top:0;height:calc(env(safe-area-inset-top) + 46vh);background:linear-gradient(rgba(0,0,0,.78) 80%,rgba(0,0,0,0));pointer-events:none}
-#studio.nocam #shade{height:100%;background:#000}
 #scroller{position:absolute;inset-inline:0;top:0;height:calc(env(safe-area-inset-top) + 42vh);overflow-y:scroll;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 75%,transparent)}
-#studio.nocam #scroller{height:78vh}
 #scroller::-webkit-scrollbar{display:none}
 #text{margin:0;padding:calc(env(safe-area-inset-top) + 6vh) 6vw 60vh;white-space:pre-wrap;font-weight:500;line-height:1.35;text-align:right;color:#fff}
 #studio.mirror #text{transform:scaleX(-1)}
 #guide{position:absolute;inset-inline:0;top:calc(env(safe-area-inset-top) + 6vh);border-top:2px solid var(--acc);opacity:.55;pointer-events:none}
 #count{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;font-weight:700;color:var(--acc);pointer-events:none;text-shadow:0 2px 12px #000}
 #tag{position:absolute;top:calc(env(safe-area-inset-top) + 10px);inset-inline-start:12px;background:var(--rec);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px}
-#bar{position:absolute;inset-inline:0;bottom:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:linear-gradient(transparent,rgba(0,0,0,.75) 40%)}
-#bar .side{display:flex;gap:8px;align-items:center}
-#bar .side:last-child{justify-content:flex-end}
+#msg{position:absolute;inset-inline:16px;top:48%;text-align:center;font-size:15px;color:#fff;text-shadow:0 1px 6px #000}
+#dock{position:absolute;inset-inline:0;bottom:0;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.8) 35%);display:flex;flex-direction:column;gap:8px}
+#tools{display:flex;justify-content:center;gap:4px}
+#tools button{min-height:36px;font-size:14px;color:#ddd}
+#bar{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;gap:12px}
 #bar button{background:rgba(26,28,33,.85)}
-#speed{display:grid;grid-template-columns:44px auto 44px;align-items:center;gap:6px;font-size:14px}
+#takesBtn{justify-self:start;display:flex;align-items:center;gap:8px}
+#takesBtn span{background:var(--acc);color:#16120a;border-radius:10px;min-width:22px;padding:0 6px;font-weight:700;font-size:14px;line-height:22px;text-align:center}
+#speed{justify-self:end;display:grid;grid-template-columns:44px 28px 44px;align-items:center;gap:4px;font-size:14px}
 #speed button{padding:0}
-#speed span{text-align:center;min-width:2ch}
+#speed b{text-align:center;font-weight:500}
 #recBtn{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:transparent!important;padding:0;display:grid;place-items:center}
 #recBtn i{display:block;width:54px;height:54px;border-radius:50%;background:var(--rec);transition:all .2s}
 #recBtn.on i{width:28px;height:28px;border-radius:6px}
-#msg{position:absolute;inset-inline:16px;top:45%;text-align:center;font-size:15px;color:var(--dim)}
 
-/* result */
-#result{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+/* takes */
+#preview{width:100%;height:38vh;background:#000;border-radius:14px;object-fit:contain}
+#list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+#list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+#list li.off{opacity:.45}
+#list li.sel{border-color:var(--acc)}
+#list .play{width:44px;padding:0;border-radius:50%}
+#list .info{cursor:pointer}
+#list .info b{display:block;font-weight:500}
+#list .info small{color:var(--dim);font-size:13px}
+#list .keep{min-width:84px}
+#list .keep.yes{background:var(--acc);border-color:var(--acc);color:#16120a;font-weight:700}
+#empty{margin:auto;color:var(--dim);text-align:center}
+#more{display:flex;justify-content:center;gap:4px}
+#more button{min-height:36px;font-size:14px}
+
+/* working overlay */
+#work{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:24px}
+#work div{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
+#work .track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+#work .fill{height:100%;width:0;background:var(--acc)}
+
 #out{flex:1;width:100%;min-height:0;background:#000;border-radius:14px;object-fit:contain}
-#result .row button{flex:1}
 @media(prefers-reduced-motion:reduce){#recBtn i{transition:none}}
 </style>
 </head>
 <body>
 
-<section id="edit">
+<section id="edit" class="page">
   <h1>טלפרומפטר</h1>
   <textarea id="script" dir="rtl" placeholder="הדביקו כאן את התסריט"></textarea>
   <div class="set">
     <label>מהירות <b id="spV"></b><input id="sp" type="range" min="10" max="160" step="5"></label>
     <label>גודל טקסט <b id="fsV"></b><input id="fs" type="range" min="22" max="72" step="2"></label>
   </div>
-  <div class="row">
-    <label class="chk"><input id="useCam" type="checkbox"> מצלמה והקלטה</label>
-    <label class="chk"><input id="mir" type="checkbox"> תצוגת מראה</label>
-  </div>
+  <label class="chk"><input id="mir" type="checkbox"> תצוגת מראה</label>
   <button id="go" class="pri">לאולפן</button>
-  <p class="note">הכפתור האדום מתחיל ספירה, הקלטה וגלילה ביחד. נגיעה בטקסט עוצרת וממשיכה את הגלילה בלבד.</p>
+  <p class="note">מקליטים בטייקים: מתבלבלים, עוצרים, ולוחצים שוב על האדום כדי להמשיך מאותו משפט. בסוף בוחרים טייקים ומחברים לסרטון אחד.</p>
 </section>
 
 <section id="studio" class="hide">
@@ -87,158 +107,252 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
   <div id="shade"></div>
   <div id="scroller"><p id="text"></p></div>
   <div id="guide"></div>
-  <div id="tag" class="hide">REC <span id="clock">0:00</span></div>
+  <div id="tag" class="hide">טייק <span id="tNo"></span> <span id="clock">0:00</span></div>
   <div id="msg" class="hide"></div>
   <div id="count" class="hide"></div>
-  <div id="bar">
-    <div class="side">
-      <button id="back">עריכה</button>
-      <button id="restart" aria-label="מההתחלה">↺</button>
+  <div id="dock">
+    <div id="tools">
+      <button id="back" class="ghost">עריכת התסריט</button>
+      <button id="restart" class="ghost">לתחילת התסריט</button>
     </div>
-    <button id="recBtn" aria-label="הקלטה"><i></i></button>
-    <div class="side">
-      <div id="speed"><button id="slow" aria-label="לאט יותר">−</button><span id="spLive"></span><button id="fast" aria-label="מהר יותר">+</button></div>
+    <div id="bar">
+      <button id="takesBtn">טייקים <span id="tCount">0</span></button>
+      <button id="recBtn" aria-label="הקלטה"><i></i></button>
+      <div id="speed"><button id="slow" aria-label="לאט יותר">−</button><b id="spLive"></b><button id="fast" aria-label="מהר יותר">+</button></div>
     </div>
   </div>
 </section>
 
-<section id="result" class="hide">
+<section id="takes" class="page hide">
+  <h2>הטייקים</h2>
+  <video id="preview" playsinline controls></video>
+  <ul id="list"></ul>
+  <p id="empty" class="hide">עוד אין טייקים</p>
+  <div class="row">
+    <button id="toStudio">המשך צילום</button>
+    <button id="merge" class="pri">חיבור לסרטון אחד</button>
+  </div>
+  <div id="more">
+    <button id="shareAll" class="ghost">שליחת הטייקים לפי הסדר</button>
+    <button id="clearAll" class="ghost">מחיקת כל הטייקים</button>
+  </div>
+</section>
+
+<section id="result" class="page hide">
+  <h2>הסרטון המלא</h2>
   <video id="out" playsinline controls></video>
   <div class="row">
-    <button id="again">צילום חוזר</button>
-    <button id="save" class="pri">שמירה לתמונות</button>
+    <button id="backTakes">חזרה לטייקים</button>
+    <button id="save" class="pri">שמירה או שיתוף</button>
   </div>
-  <p class="note" id="saveNote">בחלון השיתוף בוחרים "שמירת סרטון".</p>
+  <p class="note" id="saveNote">בחלון השיתוף בוחרים "שמירת סרטון", או שולחים ישר.</p>
 </section>
+
+<div id="work" class="hide"><div>
+  <b id="workTitle">מחבר את הטייקים</b>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <p class="note">החיבור רץ בזמן אמת, אז הוא לוקח בערך את אורך הסרטון. המסך צריך להישאר פתוח על העמוד.</p>
+  <button id="cancel">ביטול</button>
+</div></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('tp_'+k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('tp_'+k,v)}catch(e){}}};
 const sample='שלום לכולם,\nהיום אני רוצה לדבר איתכם על משהו שקורה כמעט בכל בית.\n\nזה טקסט לדוגמה, אפשר למחוק אותו ולהדביק את התסריט שלכם.';
+const fmt=ms=>{const t=Math.round(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const show=id=>{for(const s of['edit','studio','takes','result'])$(s).classList.toggle('hide',s!==id)};
 
-const s={speed:+store.get('speed',40),font:+store.get('font',34),mirror:store.get('mirror','0')==='1',cam:store.get('cam','1')==='1'};
+/* settings */
+const s={speed:+store.get('speed',40),font:+store.get('font',34),mirror:store.get('mirror','0')==='1'};
 $('script').value=store.get('script',sample);
-$('sp').value=s.speed;$('fs').value=s.font;$('mir').checked=s.mirror;$('useCam').checked=s.cam;
+$('sp').value=s.speed;$('fs').value=s.font;$('mir').checked=s.mirror;
 const showVals=()=>{$('spV').textContent=s.speed;$('fsV').textContent=s.font;$('spLive').textContent=s.speed};
 showVals();
 $('script').addEventListener('input',e=>store.set('script',e.target.value));
 $('sp').addEventListener('input',e=>{s.speed=+e.target.value;store.set('speed',s.speed);showVals()});
 $('fs').addEventListener('input',e=>{s.font=+e.target.value;store.set('font',s.font);showVals()});
 $('mir').addEventListener('change',e=>{s.mirror=e.target.checked;store.set('mirror',s.mirror?'1':'0')});
-$('useCam').addEventListener('change',e=>{s.cam=e.target.checked;store.set('cam',s.cam?'1':'0')});
 
+/* takes storage (IndexedDB, so a reload does not lose takes) */
+let db=null,takes=[];
+const openDb=()=>new Promise(r=>{try{const q=indexedDB.open('teleprompter',1);q.onupgradeneeded=()=>q.result.createObjectStore('takes',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const dbDo=(mode,fn)=>new Promise(r=>{if(!db)return r(null);try{const tx=db.transaction('takes',mode);const q=fn(tx.objectStore('takes'));tx.oncomplete=()=>r(q&&q.result);tx.onerror=()=>r(null)}catch(e){r(null)}});
+const saveTake=t=>dbDo('readwrite',o=>o.put({id:t.id,blob:t.blob,mime:t.mime,dur:t.dur,keep:t.keep,pos:t.pos}));
+const delTake=id=>dbDo('readwrite',o=>o.delete(id));
+const withUrl=t=>{t.url=URL.createObjectURL(t.blob);return t};
+
+/* prompter */
 const sc=$('scroller'),cam=$('cam');
-let running=false,pos=0,last=0,raf=0,cdT=0,lock=null,stream=null,rec=null,chunks=[],recMime='',recStart=0,clockT=0,blob=null,url='';
-
+let takeDone=Promise.resolve(),running=false,pos=0,last=0,raf=0,cdT=0,lock=null,stream=null,rec=null,chunks=[],recMime='',recStart=0,clockT=0;
 const wake=async()=>{try{if(!lock)lock=await navigator.wakeLock.request('screen')}catch(e){}};
 const unwake=()=>{try{lock&&lock.release()}catch(e){}lock=null};
-const say=t=>{const m=$('msg');m.textContent=t;m.classList.toggle('hide',!t)};
-
-const tick=t=>{
-  if(!running)return;
-  if(last){pos+=s.speed*(t-last)/1000;sc.scrollTop=pos;if(pos>=sc.scrollHeight-sc.clientHeight-1){pauseScroll();return}}
-  last=t;raf=requestAnimationFrame(tick);
-};
-const playScroll=()=>{if(running)return;pos=sc.scrollTop;running=true;last=0;wake();raf=requestAnimationFrame(tick)};
+const say=t=>{$('msg').textContent=t;$('msg').classList.toggle('hide',!t)};
+const tick=t=>{if(!running)return;if(last){pos+=s.speed*(t-last)/1000;sc.scrollTop=pos;if(pos>=sc.scrollHeight-sc.clientHeight-1){pauseScroll();return}}last=t;raf=requestAnimationFrame(tick)};
+const playScroll=()=>{if(running)return;pos=sc.scrollTop;running=true;last=0;raf=requestAnimationFrame(tick)};
 const pauseScroll=()=>{running=false;cancelAnimationFrame(raf)};
-
-const countdown=done=>{
-  clearTimeout(cdT);let n=3;const c=$('count');c.classList.remove('hide');c.textContent=n;
-  const step=()=>{n--;if(n<=0){c.classList.add('hide');done()}else{c.textContent=n;cdT=setTimeout(step,1000)}};
-  cdT=setTimeout(step,1000);
-};
+const lineH=()=>s.font*1.35;
 
 const startCam=async()=>{
-  if(stream)return true;
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('הדפדפן לא מאפשר גישה למצלמה בעמוד הזה.');return false}
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1080}},audio:true});
-    cam.srcObject=stream;await cam.play().catch(()=>{});say('');return true;
-  }catch(e){say('אין גישה למצלמה. צריך לאשר מצלמה ומיקרופון לאתר בהגדרות של ספארי.');return false}
+  if(stream&&stream.active)return true;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('הדפדפן לא מאפשר מצלמה בעמוד הזה.');return false}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1080}},audio:true});cam.srcObject=stream;await cam.play().catch(()=>{});say('');return true}
+  catch(e){say('אין גישה למצלמה. צריך לאשר מצלמה ומיקרופון לאתר בהגדרות של ספארי.');return false}
 };
 const stopCam=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;cam.srcObject=null}};
+const pickMime=()=>{if(!window.MediaRecorder)return null;for(const m of['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m;return ''};
+const makeRec=(st,bps)=>{const m=pickMime();if(m===null)return null;try{return m?new MediaRecorder(st,{mimeType:m,videoBitsPerSecond:bps}):new MediaRecorder(st)}catch(e){try{return new MediaRecorder(st)}catch(e2){return null}}};
 
-const pickMime=()=>{
-  if(!window.MediaRecorder)return null;
-  for(const m of['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'])
-    if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m;
-  return '';
-};
-const fmt=ms=>{const t=Math.floor(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const countdown=done=>{clearTimeout(cdT);let n=3;const c=$('count');c.classList.remove('hide');c.textContent=n;const step=()=>{n--;if(n<=0){c.classList.add('hide');done()}else{c.textContent=n;cdT=setTimeout(step,1000)}};cdT=setTimeout(step,1000)};
+const updCount=()=>{$('tCount').textContent=takes.length};
 
-const startRec=()=>{
-  const mime=pickMime();
-  if(mime===null||!stream){say('אין אפשרות להקליט בדפדפן הזה.');return false}
-  chunks=[];
-  try{rec=mime?new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000}):new MediaRecorder(stream)}catch(e){try{rec=new MediaRecorder(stream)}catch(e2){say('ההקלטה לא הצליחה להתחיל.');return false}}
-  recMime=rec.mimeType||mime||'video/mp4';
+const startTake=()=>{
+  rec=makeRec(stream,8000000);
+  if(!rec){say('אין אפשרות להקליט בדפדפן הזה.');return}
+  chunks=[];recMime=rec.mimeType||pickMime()||'video/mp4';
+  const startPos=sc.scrollTop;
   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  rec.onstop=showResult;
+  let fin;takeDone=new Promise(r=>{fin=r});
+  rec.onstop=()=>{
+    const t=withUrl({id:Date.now(),blob:new Blob(chunks,{type:recMime}),mime:recMime,dur:Date.now()-recStart,keep:true,pos:startPos});
+    takes.push(t);saveTake(t);updCount();fin();
+  };
   rec.start(1000);recStart=Date.now();
+  $('tNo').textContent=takes.length+1;
   $('recBtn').classList.add('on');$('tag').classList.remove('hide');
   clockT=setInterval(()=>{$('clock').textContent=fmt(Date.now()-recStart)},500);
-  return true;
+  wake();playScroll();
 };
-const stopRec=()=>{
-  clearInterval(clockT);$('recBtn').classList.remove('on');$('tag').classList.add('hide');
+const stopTake=()=>{
+  clearInterval(clockT);pauseScroll();
+  $('recBtn').classList.remove('on');$('tag').classList.add('hide');
   if(rec&&rec.state!=='inactive')rec.stop();
+  /* back up one line so the next take starts the sentence again */
+  pos=Math.max(0,sc.scrollTop-lineH());sc.scrollTop=pos;
 };
+const recording=()=>rec&&rec.state==='recording';
 
-const showResult=()=>{
-  pauseScroll();unwake();
-  blob=new Blob(chunks,{type:recMime});
-  if(url)URL.revokeObjectURL(url);
-  url=URL.createObjectURL(blob);
-  $('out').src=url;
-  $('studio').classList.add('hide');$('result').classList.remove('hide');
-};
-
-const enterStudio=async()=>{
-  const txt=$('script').value.trim()||sample;
-  $('text').textContent=txt;$('text').style.fontSize=s.font+'px';
-  const st=$('studio');st.classList.toggle('mirror',s.mirror);st.classList.toggle('nocam',!s.cam);
-  $('recBtn').classList.toggle('hide',!s.cam);
-  $('edit').classList.add('hide');st.classList.remove('hide');
-  sc.scrollTop=0;pos=0;say('');
-  if(s.cam)await startCam();
-};
-const leaveStudio=()=>{clearTimeout(cdT);$('count').classList.add('hide');pauseScroll();if(rec&&rec.state!=='inactive'){rec.onstop=null;rec.stop()}clearInterval(clockT);$('recBtn').classList.remove('on');$('tag').classList.add('hide');stopCam();unwake();$('studio').classList.add('hide');$('edit').classList.remove('hide')};
-
-$('go').addEventListener('click',enterStudio);
-$('back').addEventListener('click',leaveStudio);
-$('recBtn').addEventListener('click',async()=>{
-  if(rec&&rec.state==='recording'){stopRec();return}
-  if(!(await startCam()))return;
-  pauseScroll();sc.scrollTop=0;pos=0;
-  countdown(()=>{if(startRec())playScroll()});
+$('go').addEventListener('click',async()=>{
+  $('text').textContent=$('script').value.trim()||sample;$('text').style.fontSize=s.font+'px';
+  $('studio').classList.toggle('mirror',s.mirror);
+  show('studio');say('');await startCam();
 });
-$('restart').addEventListener('click',()=>{pauseScroll();sc.scrollTop=0;pos=0});
+$('back').addEventListener('click',()=>{if(recording())stopTake();clearTimeout(cdT);$('count').classList.add('hide');stopCam();unwake();show('edit')});
+$('restart').addEventListener('click',()=>{if(recording())return;pauseScroll();sc.scrollTop=0;pos=0});
+$('recBtn').addEventListener('click',async()=>{
+  if(recording()){stopTake();return}
+  if(!$('count').classList.contains('hide'))return;
+  if(!(await startCam()))return;
+  pauseScroll();countdown(startTake);
+});
 const nudge=d=>{s.speed=Math.max(10,Math.min(160,s.speed+d));$('sp').value=s.speed;store.set('speed',s.speed);showVals()};
 $('slow').addEventListener('click',()=>nudge(-5));
 $('fast').addEventListener('click',()=>nudge(5));
-
 let moved=false;
 sc.addEventListener('touchstart',()=>{moved=false},{passive:true});
 sc.addEventListener('touchmove',()=>{if(!moved){moved=true;pauseScroll()}},{passive:true});
 sc.addEventListener('click',()=>{if(moved)return;running?pauseScroll():playScroll()});
 sc.addEventListener('scroll',()=>{if(!running)pos=sc.scrollTop},{passive:true});
 
-$('again').addEventListener('click',async()=>{
-  $('out').pause();$('result').classList.add('hide');$('studio').classList.remove('hide');sc.scrollTop=0;pos=0;await startCam();
+/* takes screen */
+let sel=null;
+const renderList=()=>{
+  const ul=$('list');ul.textContent='';
+  $('empty').classList.toggle('hide',takes.length>0);
+  takes.forEach((t,i)=>{
+    const li=document.createElement('li');li.className=(t.keep?'':'off')+(sel===t.id?' sel':'');
+    const p=document.createElement('button');p.className='play';p.textContent='▶';p.setAttribute('aria-label','צפייה בטייק '+(i+1));
+    const info=document.createElement('div');info.className='info';
+    const b=document.createElement('b');b.textContent='טייק '+(i+1);
+    const sm=document.createElement('small');sm.textContent=fmt(t.dur);
+    info.append(b,sm);
+    const k=document.createElement('button');k.className='keep'+(t.keep?' yes':'');k.textContent=t.keep?'בסרטון':'בחוץ';
+    const watch=()=>{sel=t.id;const v=$('preview');v.src=t.url;v.play().catch(()=>{});renderList()};
+    p.addEventListener('click',watch);info.addEventListener('click',watch);
+    k.addEventListener('click',()=>{t.keep=!t.keep;saveTake(t);renderList()});
+    li.append(p,info,k);ul.append(li);
+  });
+  const kept=takes.filter(t=>t.keep).length;
+  $('merge').disabled=kept===0;$('shareAll').disabled=kept===0;
+};
+const openTakes=async()=>{if(recording())stopTake();await takeDone;renderList();show('takes')};
+$('takesBtn').addEventListener('click',openTakes);
+$('toStudio').addEventListener('click',async()=>{$('preview').pause();show('studio');await startCam()});
+$('clearAll').addEventListener('click',()=>{
+  const b=$('clearAll');
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='ללחוץ שוב כדי למחוק';setTimeout(()=>{b.dataset.sure='';b.textContent='מחיקת כל הטייקים'},3000);return}
+  for(const t of takes){URL.revokeObjectURL(t.url);delTake(t.id)}
+  takes=[];sel=null;$('preview').removeAttribute('src');b.dataset.sure='';b.textContent='מחיקת כל הטייקים';updCount();renderList();
 });
+const fileOf=(blob,mime,name)=>new File([blob],name+(mime.includes('mp4')?'.mp4':'.webm'),{type:mime.split(';')[0]});
+const shareFiles=async files=>{try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files});return true}}catch(e){if(e&&e.name==='AbortError')return true}return false};
+$('shareAll').addEventListener('click',async()=>{
+  const files=takes.filter(t=>t.keep).map((t,i)=>fileOf(t.blob,t.mime,'take-'+String(i+1).padStart(2,'0')));
+  if(!(await shareFiles(files)))alertNote('הדפדפן לא מאפשר לשתף כמה קבצים, אפשר לחבר לסרטון אחד ולשמור אותו.');
+});
+const alertNote=t=>{$('workTitle').textContent=t;$('fill').parentElement.classList.add('hide');$('cancel').textContent='סגירה';$('work').classList.remove('hide')};
+
+/* merge: play kept takes in order into a canvas and record it */
+let cancelMerge=false,final=null;
+$('cancel').addEventListener('click',()=>{cancelMerge=true;$('work').classList.add('hide')});
+$('merge').addEventListener('click',async()=>{
+  const list=takes.filter(t=>t.keep);if(!list.length)return;
+  $('preview').pause();cancelMerge=false;
+  $('workTitle').textContent='מחבר את הטייקים';$('fill').parentElement.classList.remove('hide');$('fill').style.width='0';$('cancel').textContent='ביטול';
+  $('work').classList.remove('hide');wake();
+  const total=list.reduce((a,t)=>a+t.dur,0);let done=0;
+  const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+  let ac=null,dest=null;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();dest=ac.createMediaStreamDestination();ac.createMediaElementSource(v).connect(dest)}catch(e){ac=null;dest=null}
+  v.src=list[0].url;
+  const unlock=v.play().then(()=>{v.pause();v.currentTime=0}).catch(()=>{});
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d');
+  const load=t=>new Promise(r=>{v.onloadedmetadata=()=>r(true);v.onerror=()=>r(false);v.src=t.url;v.load()});
+  await unlock;
+  if(!v.videoWidth&&!(await load(list[0]))){fail();return}
+  cv.width=v.videoWidth||1080;cv.height=v.videoHeight||1920;
+  cx.fillStyle='#000';cx.fillRect(0,0,cv.width,cv.height);
+  if(!cv.captureStream){fail();return}
+  const vs=cv.captureStream(30);
+  const out=new MediaStream([...vs.getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);
+  const r=makeRec(out,8000000);if(!r){fail();return}
+  const parts=[];r.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+  const stopped=new Promise(res=>{r.onstop=res});
+  r.start(1000);
+  for(let i=0;i<list.length&&!cancelMerge;i++){
+    if(i>0&&!(await load(list[i])))continue;
+    const ok=await v.play().then(()=>true).catch(()=>false);if(!ok){cancelMerge=true;break}
+    await new Promise(res=>{
+      const draw=()=>{
+        if(cancelMerge||v.ended){res();return}
+        const w=v.videoWidth,h=v.videoHeight;
+        if(w&&h){const sc2=Math.max(cv.width/w,cv.height/h),dw=w*sc2,dh=h*sc2;cx.drawImage(v,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh)}
+        $('fill').style.width=Math.min(100,(done+v.currentTime*1000)/total*100)+'%';
+        requestAnimationFrame(draw);
+      };
+      v.onended=res;requestAnimationFrame(draw);
+    });
+    done+=list[i].dur;
+  }
+  v.pause();r.stop();await stopped;try{ac&&ac.close()}catch(e){}
+  if(cancelMerge){unwake();return}
+  final={blob:new Blob(parts,{type:r.mimeType||pickMime()||'video/mp4'})};final.mime=final.blob.type;
+  if(final.url)URL.revokeObjectURL(final.url);final.url=URL.createObjectURL(final.blob);
+  $('out').src=final.url;$('work').classList.add('hide');unwake();show('result');
+  function fail(){alertNote('החיבור לא הצליח בדפדפן הזה. אפשר לשלוח את הטייקים לפי הסדר.');unwake()}
+});
+$('backTakes').addEventListener('click',()=>{$('out').pause();renderList();show('takes')});
 $('save').addEventListener('click',async()=>{
-  if(!blob)return;
-  const ext=recMime.includes('mp4')?'mp4':'webm';
-  const d=new Date(),name='video-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'.'+ext;
-  const file=new File([blob],name,{type:recMime.split(';')[0]});
-  try{
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
-  }catch(e){if(e&&e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  if(!final)return;
+  const d=new Date(),name='video-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+  if(await shareFiles([fileOf(final.blob,final.mime,name)]))return;
+  const a=document.createElement('a');a.href=final.url;a.download=name;document.body.appendChild(a);a.click();a.remove();
   $('saveNote').textContent='אם הסרטון נפתח בחלון חדש, לוחצים על כפתור השיתוף ובוחרים "שמירת סרטון".';
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pauseScroll()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!recording())pauseScroll()});
+
+/* load saved takes */
+(async()=>{db=await openDb();const all=(await dbDo('readonly',o=>o.getAll()))||[];takes=all.sort((a,b)=>a.id-b.id).map(withUrl);updCount()})();
 }
 </script>
 </body>
