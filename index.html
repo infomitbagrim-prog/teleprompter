@@ -184,7 +184,7 @@ const withUrl=t=>{t.url=URL.createObjectURL(t.blob);return t};
 
 /* prompter */
 const sc=$('scroller'),cam=$('cam');
-let takeDone=Promise.resolve(),running=false,pos=0,last=0,raf=0,cdT=0,lock=null,stream=null,rec=null,chunks=[],recMime='',recStart=0,clockT=0;
+let counted=false,takeDone=Promise.resolve(),running=false,pos=0,last=0,raf=0,cdT=0,lock=null,stream=null,rec=null,chunks=[],recMime='',recStart=0,clockT=0;
 const wake=async()=>{try{if(!lock)lock=await navigator.wakeLock.request('screen')}catch(e){}};
 const unwake=()=>{try{lock&&lock.release()}catch(e){}lock=null};
 const say=t=>{$('msg').textContent=t;$('msg').classList.toggle('hide',!t)};
@@ -235,7 +235,7 @@ const recording=()=>rec&&rec.state==='recording';
 $('go').addEventListener('click',async()=>{
   $('text').textContent=$('script').value.trim()||sample;$('text').style.fontSize=s.font+'px';
   $('studio').classList.toggle('mirror',s.mirror);
-  show('studio');say('');await startCam();
+  counted=false;show('studio');say('');await startCam();
 });
 $('back').addEventListener('click',()=>{if(recording())stopTake();clearTimeout(cdT);$('count').classList.add('hide');stopCam();unwake();show('edit')});
 $('restart').addEventListener('click',()=>{if(recording())return;pauseScroll();sc.scrollTop=0;pos=0});
@@ -243,7 +243,7 @@ $('recBtn').addEventListener('click',async()=>{
   if(recording()){stopTake();return}
   if(!$('count').classList.contains('hide'))return;
   if(!(await startCam()))return;
-  pauseScroll();countdown(startTake);
+  pauseScroll();if(counted){startTake();return}counted=true;countdown(startTake);
 });
 const nudge=d=>{s.speed=Math.max(10,Math.min(160,s.speed+d));$('sp').value=s.speed;store.set('speed',s.speed);showVals()};
 $('slow').addEventListener('click',()=>nudge(-5));
